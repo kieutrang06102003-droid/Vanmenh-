@@ -1,5 +1,5 @@
 /* Vận mệnh! service worker — chỉ quản lý đường dẫn /van-menh/, không đụng tới các trang khác của tên miền */
-const V='2026.12.20-66e9043', CORE='vanmenh-core-'+V, FONT='vanmenh-fonts';
+const V='2026.12.20-75b59cb', CORE='vanmenh-core-'+V, FONT='vanmenh-fonts';
 const BASE=new URL('./',self.location).pathname;
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(ASSETS)));});
