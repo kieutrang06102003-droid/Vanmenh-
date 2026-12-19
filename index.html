@@ -4608,13 +4608,14 @@ try { psyRender(); } catch (e) { console.error(e); }
   window.addEventListener('error',function(e){try{var k='boi-errlog',l=JSON.parse(localStorage.getItem(k)||'[]');l.push({t:Date.now(),v:V,m:String(e.message).slice(0,200)});localStorage.setItem(k,JSON.stringify(l.slice(-20)));}catch(_){}});
   if('serviceWorker' in navigator && location.protocol==='https:'){
     window.addEventListener('load',function(){
+      var had=!!navigator.serviceWorker.controller;
       navigator.serviceWorker.register('sw.js',{scope:'./'}).then(function(r){
         function show(){var t=document.getElementById('updToast');t.hidden=false;document.getElementById('updBtn').onclick=function(){if(r.waiting)r.waiting.postMessage('skip');};}
-        if(r.waiting&&navigator.serviceWorker.controller)show();
-        r.addEventListener('updatefound',function(){var w=r.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&navigator.serviceWorker.controller)show();});});
+        if(had&&r.waiting)show();
+        r.addEventListener('updatefound',function(){var w=r.installing;w&&w.addEventListener('statechange',function(){if(w.state==='installed'&&had)show();});});
         setInterval(function(){r.update().catch(function(){});},36e5);
       }).catch(function(){});
-      var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!reloaded){reloaded=true;location.reload();}});
+      var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!reloaded){reloaded=true;location.reload();}});
     });
   }
 })();
