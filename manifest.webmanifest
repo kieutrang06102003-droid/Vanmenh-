@@ -1,7 +1,7 @@
 {
- "name": "Vận mệnh!",
- "short_name": "Vận mệnh",
- "description": "Vận mệnh! — lập lá số Chiêm tinh, Bát Tự, Tử Vi, Thần số, Tarot, Kinh Dịch, lịch vạn niên và trắc nghiệm tâm lý (Big Five, IQ, EQ, sức khỏe tinh thần). Dữ liệu chỉ lưu trên máy bạn.",
+ "name": "Duyên Mệnh!",
+ "short_name": "Duyên Mệnh",
+ "description": "Duyên Mệnh! — lập lá số Chiêm tinh, Bát Tự, Tử Vi, Thần số, Tarot, Kinh Dịch, lịch vạn niên và trắc nghiệm tâm lý (Big Five, IQ, EQ, sức khỏe tinh thần). Dữ liệu chỉ lưu trên máy bạn.",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
